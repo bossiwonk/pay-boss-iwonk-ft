@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Transaksi Pembelian</title>
+ <style>
+  body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 20px;
+    min-height: 100vh;
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    padding: 25px;
+    max-width: 400px;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    color: white;
+    animation: fadeIn 0.8s ease;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  p {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.9;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    background: rgba(255,255,255,0.9);
+  }
+
+  input:focus {
+    box-shadow: 0 0 5px #fff;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #25D366;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #1ebe5d;
+    transform: scale(1.05);
+  }
+
+  img {
+    width: 100%;
+    margin-top: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Form Transaksi</h2>
+
+  <input type="text" id="nama" placeholder="Nama Team :">
+  <input type="text" id="produk" placeholder="Nickname Kapten :"> 
+  <input type="number" id="total" placeholder="Sesi Jam?">
+
+  <button onclick="kirimWA()">Kirim ke WhatsApp</button>
+
+  <h3>Pembayaran QRIS</h3>
+  <p>Scan QR berikut</p>
+  <p>Jika sudah tf,kirim ke admin</p>
+  <img src="qris.png" alt="QRIS Payment">
+</div>
+
+<script>
+function kirimWA() {
+  let nama = document.getElementById("nama").value;
+  let produk = document.getElementById("produk").value;
+  let total = document.getElementById("total").value;
+
+  let nomor = "628139505406"; // GANTI nomor kamu
+
+  let pesan = `min, daftar ft 5k min😎%0A
+
+Nama Team : ${nama}%0A
+Nickname Kapten: ${produk}%0A
+SESI JAM:${total}`;
+
+  let url = `https://wa.me/${628139505406}?text=${pesan}`;
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
